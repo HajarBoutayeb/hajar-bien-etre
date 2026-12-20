@@ -276,7 +276,9 @@ setTimeout(function(){if(!window.FBBoot){var a=document.getElementById("auth");i
     }
     if(docId==="habits"){
       out={};
-      out.habits=mergeById(cloud.habits, local.habits, function(h){return h.id;});
+      var delHabits=mergeDel(cloud.delHabits, local.delHabits);
+      out.delHabits=delHabits;
+      out.habits=mergeById(cloud.habits, local.habits, function(h){return h.id;}).filter(function(h){return !delHabits[h.id] && !delHabits[h.name];});
       out.months={};
       var m1=cloud.months||{}, m2=local.months||{};
       Object.keys(m1).concat(Object.keys(m2)).forEach(function(mo){
